@@ -17,6 +17,11 @@
         stylua
         nixfmt-rfc-style
         obsidian
+
+        google-antigravity-cli
+        claude-code
+        codex
+        mcp-nixos
       ];
 
       home.sessionPath = [

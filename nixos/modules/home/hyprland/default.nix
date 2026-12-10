@@ -5,7 +5,7 @@
     { config, pkgs, ... }:
     let
       colors = config.theme.colors;
-      wallpaper = ./wallpaper.png;
+      wallpaper = ./samurai.jpg;
     in
     {
       home.packages = with pkgs; [
