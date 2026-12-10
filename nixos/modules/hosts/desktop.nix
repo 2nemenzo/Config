@@ -30,7 +30,7 @@ in
           homeManager.theming
           homeManager.dev-tools
           homeManager.git
-          homeManager.foot
+          homeManager.kitty
           homeManager.bash
         ];
       };

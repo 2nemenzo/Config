@@ -8,17 +8,13 @@
       wallpaper = ./samurai.jpg;
     in
     {
-      home.packages = with pkgs; [
-        kitty
-      ];
-
       wayland.windowManager.hyprland = {
         enable = true;
 
         settings = {
           monitor = ",preferred,auto,1.0";
 
-          "$terminal" = "foot";
+          "$terminal" = "kitty";
           "$fileManager" = "dolphin";
           "$menu" = "wofi --show drun";
           "$reload_waybar" = "pkill waybar; waybar &";
