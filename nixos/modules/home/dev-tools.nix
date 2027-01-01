@@ -18,6 +18,7 @@
         nixfmt
         obsidian
 
+        google-antigravity
         google-antigravity-cli
         claude-code
         codex
