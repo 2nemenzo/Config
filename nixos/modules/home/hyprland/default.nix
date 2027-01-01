@@ -10,186 +10,196 @@
     {
       wayland.windowManager.hyprland = {
         enable = true;
-        configType = "hyprlang";
+        configType = "lua";
 
-        settings = {
-          monitor = ",preferred,auto,1.0";
+        extraConfig = ''
+          hl.monitor({
+            output = "",
+            mode = "preferred",
+            position = "auto",
+            scale = 1.0,
+          })
 
-          "$terminal" = "kitty";
-          "$fileManager" = "dolphin";
-          "$menu" = "wofi --show drun";
-          "$reload_waybar" = "pkill waybar; waybar &";
-          "$snip" = "snip";
-          "$mainMod" = "SUPER";
+          local terminal = "kitty"
+          local fileManager = "dolphin"
+          local menu = "wofi --show drun"
+          local reload_waybar = "pkill waybar; waybar &"
+          local snip = "snip"
+          local mainMod = "SUPER"
 
-          exec-once = [ "waybar & hyprpaper &" ];
+          hl.on("hyprland.start", function()
+            hl.exec_cmd("waybar")
+          end)
 
-          env = [
-            "GTK_THEME,Tokyo-Night-Dark"
-            "GTK_ICON_THEME,Adwaita"
-            "XCURSOR_SIZE,24"
-            "HYPRCURSOR_SIZE,24"
-            "XDG_CURRENT_DESKTOP,Hyprland"
-            "XDG_SESSION_TYPE,wayland"
-          ];
+          hl.env("GTK_THEME", "Tokyo-Night-Dark")
+          hl.env("GTK_ICON_THEME", "Adwaita")
+          hl.env("XCURSOR_SIZE", "24")
+          hl.env("HYPRCURSOR_SIZE", "24")
+          hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+          hl.env("XDG_SESSION_TYPE", "wayland")
 
-          general = {
-            gaps_in = 2;
-            gaps_out = 2;
-            border_size = 1;
-            "col.active_border" = "rgba(${colors.accent}ee) rgba(${colors.success}ee) 45deg";
-            "col.inactive_border" = "rgba(595959aa)";
-            resize_on_border = false;
-            allow_tearing = false;
-            layout = "dwindle";
-          };
+          hl.config({
+            general = {
+              gaps_in = 2,
+              gaps_out = 2,
+              border_size = 1,
+              col = {
+                active_border = {
+                  colors = { "rgba(${colors.accent}ee)", "rgba(${colors.success}ee)" },
+                  angle = 45,
+                },
+                inactive_border = "rgba(595959aa)",
+              },
+              resize_on_border = false,
+              allow_tearing = false,
+              layout = "dwindle",
+            },
 
-          decoration = {
-            rounding = 0;
-            rounding_power = 0;
-            active_opacity = 1.0;
-            inactive_opacity = 1.0;
+            decoration = {
+              rounding = 0,
+              rounding_power = 0,
+              active_opacity = 1.0,
+              inactive_opacity = 1.0,
 
-            blur = {
-              enabled = true;
-              size = 3;
-              passes = 1;
-              vibrancy = 0.1696;
-            };
-          };
+              blur = {
+                enabled = true,
+                size = 3,
+                passes = 1,
+                vibrancy = 0.1696,
+              },
+            },
 
-          animations = {
-            enabled = true;
-            bezier = "myBezier, 0.05, 0.9, 0.1, 1.05";
-            animation = [
-              "windows, 0, 7, myBezier"
-              "border, 1, 10, default"
-              "borderangle, 1, 8, default"
-              "fade, 1, 7, default"
-              "workspaces, 0, 6, default"
-            ];
-          };
+            animations = {
+              enabled = true,
+            },
 
-          dwindle = {
-            pseudotile = true;
-            preserve_split = true;
-          };
+            dwindle = {
+              preserve_split = true,
+            },
 
-          master = {
-            new_status = "master";
-          };
+            master = {
+              new_status = "master",
+            },
 
-          misc = {
-            force_default_wallpaper = -1;
-            disable_hyprland_logo = false;
-          };
+            misc = {
+              force_default_wallpaper = -1,
+              disable_hyprland_logo = false,
+            },
 
-          input = {
-            kb_layout = "us";
-            kb_variant = "";
-            kb_model = "";
-            kb_options = "caps:ctrl_modifier,altwin:swap_lalt_lwin";
-            kb_rules = "";
-            follow_mouse = 1;
-            sensitivity = 0;
-            repeat_rate = 35;
-            repeat_delay = 200;
+            input = {
+              kb_layout = "us",
+              kb_variant = "",
+              kb_model = "",
+              kb_options = "caps:ctrl_modifier,altwin:swap_lalt_lwin",
+              kb_rules = "",
+              follow_mouse = 1,
+              sensitivity = 0,
+              repeat_rate = 35,
+              repeat_delay = 200,
 
-            touchpad = {
-              natural_scroll = true;
-            };
-          };
+              touchpad = {
+                natural_scroll = true,
+              },
+            },
 
-          cursor = {
-            inactive_timeout = 30;
-            no_hardware_cursors = true;
-          };
+            cursor = {
+              inactive_timeout = 30,
+              no_hardware_cursors = true,
+            },
+          })
 
-          device = {
-            name = "epic-mouse-v1";
-            sensitivity = -0.5;
-          };
+          hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
 
-          bind = [
-            "$mainMod, Return, exec, $terminal"
-            "$mainMod, Q, killactive,"
-            "$mainMod, M, exit,"
-            "$mainMod, E, exec, $fileManager"
-            "$mainMod, V, togglefloating,"
-            "$mainMod, D, exec, $menu"
-            "$mainMod, R, exec, $reload_waybar"
-            "$mainMod, S, exec, $snip"
+          hl.animation({ leaf = "windows", enabled = false, speed = 7, bezier = "myBezier" })
+          hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "default" })
+          hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "default" })
+          hl.animation({ leaf = "fade", enabled = true, speed = 7, bezier = "default" })
+          hl.animation({ leaf = "workspaces", enabled = false, speed = 6, bezier = "default" })
 
-            # Move focus with mainMod + vim keys
-            "$mainMod, l, movefocus, l"
-            "$mainMod, h, movefocus, r"
-            "$mainMod, k, movefocus, u"
-            "$mainMod, j, movefocus, d"
+          hl.device({
+            name = "epic-mouse-v1",
+            sensitivity = -0.5,
+          })
 
-            # Switch workspaces with mainMod + [0-9]
-            "$mainMod, 1, workspace, 1"
-            "$mainMod, 2, workspace, 2"
-            "$mainMod, 3, workspace, 3"
-            "$mainMod, 4, workspace, 4"
-            "$mainMod, 5, workspace, 5"
-            "$mainMod, 6, workspace, 6"
-            "$mainMod, 7, workspace, 7"
-            "$mainMod, 8, workspace, 8"
-            "$mainMod, 9, workspace, 9"
-            "$mainMod, 0, workspace, 10"
+          hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+          hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+          hl.bind(mainMod .. " + M", hl.dsp.exit())
+          hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+          hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+          hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
+          hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(reload_waybar))
+          hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(snip))
 
-            # Move active window to a workspace with mainMod + SHIFT + [0-9]
-            "$mainMod SHIFT, 1, movetoworkspace, 1"
-            "$mainMod SHIFT, 2, movetoworkspace, 2"
-            "$mainMod SHIFT, 3, movetoworkspace, 3"
-            "$mainMod SHIFT, 4, movetoworkspace, 4"
-            "$mainMod SHIFT, 5, movetoworkspace, 5"
-            "$mainMod SHIFT, 6, movetoworkspace, 6"
-            "$mainMod SHIFT, 7, movetoworkspace, 7"
-            "$mainMod SHIFT, 8, movetoworkspace, 8"
-            "$mainMod SHIFT, 9, movetoworkspace, 9"
-            "$mainMod SHIFT, 0, movetoworkspace, 10"
+          -- Move focus with mainMod + vim keys
+          hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "left" }))
+          hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "right" }))
+          hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
+          hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
 
-            # Scroll through existing workspaces with mainMod + scroll
-            "$mainMod, mouse_down, workspace, e+1"
-            "$mainMod, mouse_up, workspace, e-1"
-          ];
+          -- Switch workspaces with mainMod + [0-9]
+          -- Move active window to a workspace with mainMod + SHIFT + [0-9]
+          for i = 1, 10 do
+            local key = i % 10
+            hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+            hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+          end
 
-          bindm = [
-            # Move/resize windows with mainMod + LMB/RMB and dragging
-            "$mainMod, mouse:272, movewindow"
-            "$mainMod, mouse:273, resizewindow"
-          ];
+          -- Scroll through existing workspaces with mainMod + scroll
+          hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+          hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
-          # Brightness and volume keys (bindel = repeatable + works when locked)
-          bindel = [
-            # Volume controls
-            ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
-            ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+          -- Move/resize windows with mainMod + LMB/RMB and dragging
+          hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+          hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-            # Brightness controls
-            ", XF86MonBrightnessUp, exec, brightnessctl set 5%+"
-            ", XF86MonBrightnessDown, exec, brightnessctl set 5%-"
-          ];
+          -- Brightness and volume keys (repeatable + works when locked)
+          hl.bind(
+            "XF86AudioRaiseVolume",
+            hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"),
+            { locked = true, repeating = true }
+          )
+          hl.bind(
+            "XF86AudioLowerVolume",
+            hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+            { locked = true, repeating = true }
+          )
+          hl.bind(
+            "XF86MonBrightnessUp",
+            hl.dsp.exec_cmd("brightnessctl set 5%+"),
+            { locked = true, repeating = true }
+          )
+          hl.bind(
+            "XF86MonBrightnessDown",
+            hl.dsp.exec_cmd("brightnessctl set 5%-"),
+            { locked = true, repeating = true }
+          )
 
-          # Mute key and power button (bindl = works when locked, no repeat needed)
-          bindl = [
-            ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-            ", XF86PowerOff, exec, systemctl suspend"
-          ];
+          -- Mute key and power button (works when locked, no repeat needed)
+          hl.bind(
+            "XF86AudioMute",
+            hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+            { locked = true }
+          )
+          hl.bind("XF86PowerOff", hl.dsp.exec_cmd("systemctl suspend"), { locked = true })
 
-          windowrulev2 = [
-            "suppressevent maximize, class:.*"
-          ];
-        };
+          hl.window_rule({
+            name = "suppress-maximize-events",
+            match = { class = ".*" },
+            suppress_event = "maximize",
+          })
+        '';
       };
 
       # Hyprpaper config
       services.hyprpaper = {
         enable = true;
         settings = {
-          preload = [ "${wallpaper}" ];
-          wallpaper = [ ",${wallpaper}" ];
+          wallpaper = [
+            {
+              monitor = "";
+              path = "${wallpaper}";
+            }
+          ];
         };
       };
     };
