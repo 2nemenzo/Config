@@ -15,7 +15,7 @@
         zola
         nodejs
         stylua
-        nixfmt-rfc-style
+        nixfmt
         obsidian
 
         google-antigravity-cli

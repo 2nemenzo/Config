@@ -8,6 +8,7 @@
     ];
 
     home.pointerCursor = {
+      enable = true;
       gtk.enable = true;
       x11.enable = true;
       package = pkgs.bibata-cursors;
@@ -19,9 +20,10 @@
       enable = true;
       font.name = "Jetbrains Mono";
       theme = {
-        name = "vimix-dark-doder";
-        package = pkgs.vimix-gtk-themes;
+        name = "adw-gtk3-dark";
+        package = pkgs.adw-gtk3;
       };
+      gtk4.theme = null;
       iconTheme = {
         name = "Vimix-Doder-Dark";
         package = pkgs.vimix-icon-theme;
